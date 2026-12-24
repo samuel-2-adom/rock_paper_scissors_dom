@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Projects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="youtube">
+        <p>Youtube Subscribe Button</p>
+        <button onclick="changeSub()" class="js-sub sub-but">
+            Subscribe
+        </button>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="r_p_s">
+        <p class="head">Rock Paper Scissors</p>
+        <button class="oop" onclick="
+        data = compMove('rock')
+        result = data[1];
+        move = data[0];
+        scores(data[1]);
+        wlt();
+        m_r('Rock',move,result)">
+            <img class='ic' src="https://supersimple.dev/projects/rock-paper-scissors/images/rock-emoji.png">
+        </button>
+
+        <button class="oop" onclick="
+        data = compMove('paper');
+        result = data[1]
+        move = data[0];
+        scores(data[1]);
+        wlt();
+        m_r('Paper',move,result)">
+            <img class="ic" src="https://supersimple.dev/projects/rock-paper-scissors/images/paper-emoji.png">
+        </button>
+
+        <button class="oop" onclick="
+        data = compMove('scissors');
+        result = data[1];
+        move = data[0];
+        scores(data[1]);
+        wlt();
+        m_r('Scissors',move,result)">
+            <img class="ic" src="https://supersimple.dev/projects/rock-paper-scissors/images/scissors-emoji.png">
+        </button>
+
+        <p class="result"></p>
+        <p class="move"></p>
+
+        <p>Wins: <span class="win"></span>, Losses: <span  class="loss"></span>, Ties: <span class="tie"></span></p>
+
+        <button class='reset' onclick="resetScore();wlt()">Reset Score</button>
+    </div>
+
+    <div class="sep"></div>
+
+    <div class="amazon">
+        <p>A-mazon Shipping Calculator</p>
+        <p>Orders under $40 =+ $10 shipping</p>
+        <p>Orders over $40 = FREE shipping</p>
+
+        <input class='order order-i' onkeydown="handelkeyDown(event)" type="text" placeholder="Cost of order">
+        <button class='cal' onclick="shippingCal()">Calculate</button>
+
+        <p class="result"></p>
+    </div>
+
+    <p><a href="../index.html">Check Without CSS</a></p>
+
+    <script src="dom.js"></script>
+</body>
+</html>

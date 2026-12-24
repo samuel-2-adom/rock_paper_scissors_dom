@@ -1,0 +1,44 @@
+body {font-family: Arial;}
+.sep {border : 3px solid lightgrey;
+margin : 20px 20px;}
+.sub-but {color : white;
+background-color: black;
+padding : 10px 15px;
+border-radius: 20px;
+font-weight: bold;
+cursor: pointer;
+border : 0px solid white;}
+.is-subed {color : black;
+background-color: lightgray;}
+.order-i {padding : 10px 0 10px 10px;
+font-size : 15px;}
+.cal {padding : 10px;
+font-size : 15px;
+cursor: pointer;
+color : white;
+background-color: green;
+border : 1px solid green}
+.r_p_s {background-color: black;
+padding : 20px 20px;
+line-height: 45px;}
+.r_p_s p {color : white;}
+.r_p_s .oop {background-color: black;
+width : 100px;
+height : 100px;
+margin : 5px;
+border : 3px solid white;
+border-radius: 50px;}
+.r_p_s .result {font-size: 23px;
+    font-weight: bold;}
+.r_p_s .head {font-size : 30px;}
+.r_p_s .result {margin : 20px;}
+
+.ic,.gho {width : 40px;
+border-radius: 50px;
+background-color: black;}
+
+.reset {padding : 10px 20px;
+font-size : 15px;
+border : none;
+background-color : white;
+cursor: pointer;}
