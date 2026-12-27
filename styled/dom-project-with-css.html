@@ -18,33 +18,15 @@
 
     <div class="r_p_s">
         <p class="head">Rock Paper Scissors</p>
-        <button class="oop" onclick="
-        data = compMove('rock')
-        result = data[1];
-        move = data[0];
-        scores(data[1]);
-        wlt();
-        m_r('Rock',move,result)">
+        <button class="oop js-rock">
             <img class='ic' src="https://supersimple.dev/projects/rock-paper-scissors/images/rock-emoji.png">
         </button>
 
-        <button class="oop" onclick="
-        data = compMove('paper');
-        result = data[1]
-        move = data[0];
-        scores(data[1]);
-        wlt();
-        m_r('Paper',move,result)">
+        <button class="oop js-paper">
             <img class="ic" src="https://supersimple.dev/projects/rock-paper-scissors/images/paper-emoji.png">
         </button>
 
-        <button class="oop" onclick="
-        data = compMove('scissors');
-        result = data[1];
-        move = data[0];
-        scores(data[1]);
-        wlt();
-        m_r('Scissors',move,result)">
+        <button class="oop js-scissors">
             <img class="ic" src="https://supersimple.dev/projects/rock-paper-scissors/images/scissors-emoji.png">
         </button>
 
@@ -54,6 +36,7 @@
         <p>Wins: <span class="win"></span>, Losses: <span  class="loss"></span>, Ties: <span class="tie"></span></p>
 
         <button class='reset' onclick="resetScore();wlt()">Reset Score</button>
+        <button class="auto_play" onclick="autoPlay()">Auto Play</button>
     </div>
 
     <div class="sep"></div>

@@ -1,3 +1,35 @@
+const js_rock = document.querySelector('.js-rock');
+const js_paper = document.querySelector('.js-paper');
+const js_scissors = document.querySelector('.js-scissors');
+
+js_rock.addEventListener('click',() => {
+data = compMove('Rock')
+result = data[1];
+move = data[0];
+scores(result);
+wlt();
+m_r('Rock',move,result)
+})
+
+js_paper.addEventListener('click',() => {
+data = compMove('Paper');
+result = data[1]
+move = data[0];
+scores(result);
+wlt();
+m_r('Paper',move,result)
+})
+
+js_scissors.addEventListener('click',() => {
+data = compMove('Scissors');
+result = data[1];
+move = data[0];
+scores(result);
+wlt();
+m_r('Scissors',move,result)
+})
+
+
 function handelkeyDown(event) {
     if (event.key === 'Enter') {
         shippingCal()
@@ -22,11 +54,54 @@ let data = ''
 let move = ''
 let result = ''
 let score = JSON.parse(localStorage.getItem('score'))
+let autoPlayCount = false
+let intervalId = ''
 
 if (!score) {
     score = {win : 0,
         loose : 0,
         tie : 0
+    }
+}
+
+function randomMoves() {
+    let computerMove = '';
+
+    const randomNumber = Math.random()
+
+    if (randomNumber > 0 && randomNumber <= 1/3) {
+        computerMove = 'Rock'
+    }
+    else if (randomNumber > 1/3 && randomNumber <= 2/3) {
+        computerMove = 'Paper'
+    }
+    else {computerMove = 'Scissors'}
+
+    return computerMove
+}
+
+
+function autoPlay() {
+    let auto = document.querySelector('.r_p_s .auto_play')
+    
+    if (!autoPlayCount) {
+        if (auto.innerHTML === "Auto Play") {
+        auto.innerHTML = "Stop Play";
+        intervalId = setInterval(() => {
+        randomM = randomMoves()
+        let data = compMove(randomM);
+        let move = data[0];
+        let result = data[1];
+        scores(result);
+        wlt();
+        m_r(randomM,move,result)
+        },1000);
+        autoPlayCount = true}
+    }
+    else {clearInterval(intervalId);
+        autoPlayCount = false;
+        if (auto.innerHTML === "Stop Play")
+        {auto.innerHTML = "Auto Play";}
     }
 }
 
@@ -46,7 +121,7 @@ function compMove(n) {
     else {computerMove = 'Scissors'}
 
     let result = '';
-    if (n === "rock") {
+    if (n === "Rock") {
         if (computerMove === 'Rock') {
         result = 'Tie'
         }
@@ -57,7 +132,7 @@ function compMove(n) {
         }
     }
 
-    else if (n === "paper") {
+    else if (n === "Paper") {
         if (computerMove === 'Rock') {
         result = 'You Win'
         }
@@ -68,7 +143,7 @@ function compMove(n) {
         }
     }
 
-    else if (n === "scissors") {
+    else if (n === "Scissors") {
         if (computerMove === 'Rock') {
         result = 'You Loose'
         }
